@@ -1,0 +1,6 @@
+{
+  "name": "SS NUTRIPOT - Premium Organic Nutrition",
+  "description": "Premium animated food product showcase for SS NUTRIPOT featuring farm fresh eggs, traditional ragi java, and fresh healthy sprouts with a semicircular orbital carousel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
