@@ -17,7 +17,7 @@ export const PRODUCTS: Product[] = [
       'Wholesome everyday nutrition',
       'Fresh and versatile'
     ],
-    image: '/src/assets/images/farm_fresh_eggs_1793772854144.jpg',
+    image: new URL('../assets/images/farm_fresh_eggs_1793772854144.jpg', import.meta.url).href,
     alt: 'Farm fresh brown and speckled white eggs in a rustic artisanal bowl',
     nutrition: {
       calories: '72 kcal / egg',
@@ -51,7 +51,7 @@ export const PRODUCTS: Product[] = [
       'Source of dietary fibre',
       'Traditional wholesome nutrition'
     ],
-    image: '/src/assets/images/traditional_ragi_java_1793772856868.jpg',
+    image: new URL('../assets/images/traditional_ragi_java_1793772856868.jpg', import.meta.url).href,
     alt: 'Traditional hot ragi java finger millet drink in an artisanal ceramic mug with scattered grains',
     nutrition: {
       calories: '115 kcal / 100ml',
@@ -85,7 +85,7 @@ export const PRODUCTS: Product[] = [
     unit: '250g Harvest Box',
     rawPrice: 3.99,
     inrPrice: 120,
-    image: '/src/assets/images/fresh_healthy_sprouts_1793772856234.jpg',
+    image: new URL('../assets/images/fresh_healthy_sprouts_1793772856234.jpg', import.meta.url).href,
     alt: 'Vibrant fresh green moong sprouts with tender leaves and morning dewdrops in a stone bowl',
     nutrition: {
       calories: '31 kcal / 100g',
@@ -119,7 +119,7 @@ export const PRODUCTS: Product[] = [
     unit: 'Artisanal Harvest Bowl',
     rawPrice: 4.50,
     inrPrice: 150,
-    image: '/src/assets/images/oats_bowl_1793804368665.jpg',
+    image: new URL('../assets/images/oats_bowl_1793804368665.jpg', import.meta.url).href,
     alt: 'Warm creamy rolled oats bowl with almonds, chia seeds, blueberries and wild honey',
     nutrition: {
       calories: '240 kcal / bowl',
@@ -153,7 +153,7 @@ export const PRODUCTS: Product[] = [
     unit: 'Double Egg Herb Toast',
     rawPrice: 3.75,
     inrPrice: 110,
-    image: '/src/assets/images/bread_omlet_1793804381941.jpg',
+    image: new URL('../assets/images/bread_omlet_1793804381941.jpg', import.meta.url).href,
     alt: 'Golden whole wheat toasted bread folded with fluffy farm fresh herb omelet and relish',
     nutrition: {
       calories: '310 kcal / serving',
@@ -187,7 +187,7 @@ export const PRODUCTS: Product[] = [
     unit: 'Plate of 4 Steamed Idlis',
     rawPrice: 4.25,
     inrPrice: 130,
-    image: '/src/assets/images/ragi_idly_1793804396109.jpg',
+    image: new URL('../assets/images/ragi_idly_1793804396109.jpg', import.meta.url).href,
     alt: 'Steamed dark purple-brown ragi finger millet idlis on banana leaf with fresh chutneys',
     nutrition: {
       calories: '160 kcal / 2 idlis',
@@ -221,7 +221,7 @@ export const PRODUCTS: Product[] = [
     unit: 'Loaded Sourdough Slice',
     rawPrice: 4.75,
     inrPrice: 160,
-    image: '/src/assets/images/banana_toast_1793804409178.jpg',
+    image: new URL('../assets/images/banana_toast_1793804409178.jpg', import.meta.url).href,
     alt: 'Loaded sourdough toast with creamy nut butter, banana slices, walnuts, seeds and honey drizzle',
     nutrition: {
       calories: '345 kcal / slice',
