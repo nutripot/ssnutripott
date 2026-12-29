@@ -58,9 +58,9 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
   };
 
   return (
-    <div className="flex flex-col justify-center py-6 sm:py-8 lg:py-12 max-w-xl">
+    <div className="flex flex-col justify-center py-3 sm:py-8 lg:py-12 max-w-xl">
       {/* Editorial Index Header & Auto-Timer Pill */}
-      <div className="flex items-center gap-4 mb-3">
+      <div className="flex items-center flex-wrap sm:flex-nowrap gap-2 sm:gap-4 mb-3">
         <motion.span
           key={`idx-${activeKey}`}
           initial={{ opacity: 0, y: 6 }}
@@ -90,7 +90,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
             {/* Product Title */}
             <motion.h1
               variants={titleVariants}
-              className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#63391F] tracking-tight leading-[1.15] text-balance"
+              className="font-serif text-[clamp(1.6rem,6.8vw,1.875rem)] sm:text-4xl lg:text-5xl font-bold text-[#63391F] tracking-tight leading-[1.15] text-balance"
             >
               {product.title}
             </motion.h1>
@@ -146,11 +146,11 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
       </div>
 
       {/* Action Buttons: Shop Now & Explore Product */}
-      <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+      <div className="mt-5 sm:mt-8 grid grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-4">
         {/* Shop Now Primary Button */}
         <button
           onClick={() => onShopNow(product)}
-          className="group px-6 sm:px-7 py-3 rounded-full bg-[#8B4D27] hover:bg-[#63391F] text-white text-sm font-semibold tracking-wide flex items-center gap-2.5 transition-all duration-200 shadow-md shadow-[#8B4D27]/25 hover:shadow-lg hover:shadow-[#63391F]/30 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer whitespace-nowrap"
+          className="group min-w-0 px-2.5 sm:px-7 py-3 rounded-full bg-[#8B4D27] hover:bg-[#63391F] text-white text-[11px] sm:text-sm font-semibold tracking-wide flex justify-center sm:justify-start items-center gap-1 sm:gap-2.5 transition-all duration-200 shadow-md shadow-[#8B4D27]/25 hover:shadow-lg hover:shadow-[#63391F]/30 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer whitespace-nowrap"
         >
           <ShoppingBag className="w-4 h-4 transition-transform duration-300 group-hover:scale-110" />
           <span className="transition-transform duration-300 group-hover:translate-x-0.5">Shop Now</span>
@@ -159,7 +159,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
         {/* Explore Product Secondary Button */}
         <button
           onClick={() => onExplore(product)}
-          className="group px-6 sm:px-7 py-3 rounded-full border-2 border-[#D8B18A] hover:border-[#8B4D27] bg-[#F8F5EF]/60 hover:bg-white text-[#63391F] text-sm font-semibold tracking-wide flex items-center gap-2 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer whitespace-nowrap"
+          className="group min-w-0 px-2.5 sm:px-7 py-3 rounded-full border-2 border-[#D8B18A] hover:border-[#8B4D27] bg-[#F8F5EF]/60 hover:bg-white text-[#63391F] text-[11px] sm:text-sm font-semibold tracking-wide flex justify-center sm:justify-start items-center gap-1 sm:gap-2 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer whitespace-nowrap"
         >
           <span className="transition-colors duration-250 group-hover:text-[#8B4D27]">Explore Product</span>
           <ArrowUpRight className="w-4 h-4 text-[#B47A4D] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -167,7 +167,7 @@ export const ProductDetails: React.FC<ProductDetailsProps> = ({
       </div>
 
       {/* Navigation Controls & Progress Indicator */}
-      <div className="mt-8 pt-6 border-t border-[#D8B18A]/30 flex items-center justify-between">
+      <div className="mt-5 sm:mt-8 pt-4 sm:pt-6 border-t border-[#D8B18A]/30 flex items-center justify-between">
         {/* Previous and Next Controls */}
         <div className="flex items-center gap-3">
           <button

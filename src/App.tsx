@@ -287,15 +287,15 @@ export default function App() {
           {/* 1. HOME / HERO SECTION: Iconic Orbital Carousel */}
           <section
             id="home"
-            className="w-full min-h-[620px] sm:min-h-[700px] lg:min-h-[780px] bg-gradient-to-b from-[#FCFAF6] via-white to-[#F9F6F0] flex flex-col justify-center relative overflow-hidden border-b border-[#D8B18A]/20"
+            className="w-full min-h-0 scroll-mt-24 sm:scroll-mt-0 sm:min-h-[700px] lg:min-h-[780px] bg-gradient-to-b from-[#FCFAF6] via-white to-[#F9F6F0] flex flex-col justify-center relative overflow-hidden border-b border-[#D8B18A]/20"
           >
             <div
-              className="max-w-7xl mx-auto flex-1 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 px-6 sm:px-10 lg:px-16 py-8 lg:py-14 items-center relative"
+              className="max-w-7xl mx-auto flex-1 w-full grid grid-cols-1 lg:grid-cols-12 gap-2 sm:gap-8 lg:gap-12 px-4 sm:px-10 lg:px-16 py-4 sm:py-8 lg:py-14 items-center relative"
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >
               {/* LEFT SIDE: Product Title, Price, Description, Benefits, Action Buttons & Controls */}
-              <div className="lg:col-span-6 z-20 flex flex-col justify-center order-2 lg:order-1 lg:-translate-x-4 xl:-translate-x-6">
+              <div className="lg:col-span-6 min-w-0 z-20 flex flex-col justify-center order-2 lg:order-1 lg:-translate-x-4 xl:-translate-x-6">
                 <ProductDetails
                   product={currentProduct}
                   currentIndex={currentIndex}
@@ -313,7 +313,7 @@ export default function App() {
               </div>
 
               {/* RIGHT SIDE: Large Active Image + Semicircular Dotted Orbit with Moving Thumbnails */}
-              <div className="lg:col-span-6 flex items-center justify-center order-1 lg:order-2 relative">
+              <div className="lg:col-span-6 min-w-0 flex items-center justify-center order-1 lg:order-2 relative">
                 <OrbitCarousel
                   products={PRODUCTS}
                   activeIndex={currentIndex}
@@ -331,7 +331,7 @@ export default function App() {
             </div>
             {/* Minimalist Trust Strip */}
             <div className="w-full border-t border-[#D8B18A]/20 bg-[#F8F5EF]/70">
-              <div className="max-w-7xl mx-auto px-6 sm:px-12 py-3.5 flex flex-wrap items-center justify-between text-[11px] text-[#8B4D27] gap-3">
+              <div className="max-w-7xl mx-auto px-4 sm:px-12 py-3.5 flex flex-wrap items-center justify-center sm:justify-between text-[11px] text-[#8B4D27] gap-3">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#8B4D27]" />
                   <RevealSpan delay={0.05} className="font-semibold text-[#63391F] span-hover hover:text-[#8B4D27]">
@@ -343,7 +343,7 @@ export default function App() {
                   </RevealSpan>
                 </div>
 
-                <div className="flex items-center gap-6 text-[#63391F]/70">
+                <div className="flex flex-wrap sm:flex-nowrap items-center justify-center gap-x-2 gap-y-1 sm:gap-6 text-[#63391F]/70">
                   <RevealSpan delay={0.18} className="span-hover hover:text-[#63391F]">
                     Pasture-Raised Free Range
                   </RevealSpan>

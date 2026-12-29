@@ -5,7 +5,7 @@ import { BUSINESS_DISPLAY_PHONE, BUSINESS_WHATSAPP_NUMBER } from '../config/what
 
 export const ContactSection: React.FC = () => {
   return (
-    <section id="contact" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-[#D8B18A]/25 bg-gradient-to-b from-[#FCFAF6] via-white to-[#F8F5EF]">
+    <section id="contact" className="scroll-mt-24 sm:scroll-mt-0 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-t border-[#D8B18A]/25 bg-gradient-to-b from-[#FCFAF6] via-white to-[#F8F5EF]">
       <div className="w-full min-w-0">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">

@@ -33,7 +33,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center pt-20 px-4">
+        <div className="fixed inset-0 z-50 flex items-start justify-center pt-8 sm:pt-20 px-2 sm:px-4">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -59,18 +59,18 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search products, protein, calcium, sprouts, recipes..."
                 autoFocus
-                className="flex-1 bg-transparent border-none text-[#63391F] placeholder-[#8B4D27]/50 text-base font-sans focus:outline-none"
+                className="flex-1 min-w-0 bg-transparent border-none text-[#63391F] placeholder-[#8B4D27]/50 text-base font-sans focus:outline-none"
               />
               <button
                 onClick={onClose}
-                className="w-8 h-8 rounded-full flex items-center justify-center text-[#63391F] hover:bg-white transition-colors cursor-pointer"
+                className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-[#63391F] hover:bg-white transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Suggestions / Results */}
-            <div className="p-4 sm:p-6 max-h-[60vh] overflow-y-auto space-y-3">
+            <div className="p-2 sm:p-6 max-h-[calc(100dvh-8rem)] sm:max-h-[60vh] overflow-y-auto space-y-3">
               <div className="text-xs uppercase tracking-wider font-semibold text-[#8B4D27]/70 mb-2">
                 {query ? 'Matching Harvests' : 'Featured Nutrition Products'}
               </div>
@@ -85,18 +85,18 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                   return (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between p-3 rounded-2xl hover:bg-[#F8F5EF] transition-colors border border-transparent hover:border-[#D8B18A]/30 group cursor-pointer"
+                      className="flex items-center justify-between gap-2 p-2 sm:p-3 rounded-2xl hover:bg-[#F8F5EF] transition-colors border border-transparent hover:border-[#D8B18A]/30 group cursor-pointer"
                       onClick={() => {
                         onSelectProduct(productIdx);
                         onClose();
                       }}
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex min-w-0 items-center gap-2 sm:gap-3">
                         <img
                           src={item.image}
                           alt={item.alt}
                           referrerPolicy="no-referrer"
-                          className="w-12 h-12 rounded-xl object-cover border border-[#D8B18A]/30"
+                          className="w-9 h-9 sm:w-12 sm:h-12 shrink-0 rounded-xl object-cover border border-[#D8B18A]/30"
                         />
                         <div>
                           <h4 className="font-serif font-bold text-sm text-[#63391F] group-hover:text-[#8B4D27] transition-colors">
@@ -106,7 +106,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                         </div>
                       </div>
 
-                      <div className="flex items-center gap-2">
+                      <div className="flex shrink-0 items-center gap-1 sm:gap-2">
                         <span className="font-serif font-bold text-sm text-[#8B4D27]">
                           {item.price}
                         </span>
@@ -116,7 +116,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                             onShopNow(item);
                             onClose();
                           }}
-                          className="px-3 py-1.5 rounded-full bg-[#8B4D27] text-white text-xs font-semibold hover:bg-[#63391F] flex items-center gap-1"
+                          className="px-2 sm:px-3 py-1.5 rounded-full bg-[#8B4D27] text-white text-xs font-semibold hover:bg-[#63391F] flex items-center gap-1"
                         >
                           <span>Add</span>
                           <ArrowRight className="w-3 h-3" />

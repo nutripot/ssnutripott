@@ -135,26 +135,26 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({ products, onSe
   }, [selectedCategory, filteredProducts.length]);
 
   return (
-    <section id="products" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-[#D8B18A]/25 bg-[#FCFAF6]/60">
+    <section id="products" className="scroll-mt-24 sm:scroll-mt-0 py-10 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-[#D8B18A]/25 bg-[#FCFAF6]/60">
       <div ref={runwayRef}>
         <div ref={pinRef} className="relative">
           <div className="max-w-3xl mx-auto text-center mb-8 sm:mb-10">
             <RevealSpan variant="blur" className="text-xs uppercase tracking-[0.25em] font-sans font-semibold span-shimmer">Pure Nutritional Pantry</RevealSpan>
             <h2 className="mt-2 font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#63391F] tracking-tight"><WordReveal text="Curated Farm-To-Table Harvests" delay={0.08} /></h2>
             <p className="mt-3 text-sm sm:text-base text-[#63391F]/80 max-w-2xl mx-auto leading-relaxed">Every product from SS NUTRIPOT is harvested in small, careful batches, free from chemical enhancers, synthetic pesticides, or preservatives.</p>
-            <div className="mt-6 inline-flex max-w-full overflow-x-auto items-center gap-1.5 p-1.5 rounded-full bg-white border border-[#D8B18A]/35 shadow-sm">
+            <div className="mt-6 grid grid-cols-2 sm:inline-flex max-w-full sm:overflow-x-auto items-center gap-1.5 p-1.5 rounded-2xl sm:rounded-full bg-white border border-[#D8B18A]/35 shadow-sm">
               {categories.map(cat => (
-                <button key={cat.id} onClick={() => setSelectedCategory(cat.id)} className={`px-4 sm:px-5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${selectedCategory === cat.id ? 'bg-[#8B4D27] text-white shadow-sm' : 'text-[#63391F]/80 hover:text-[#63391F] hover:bg-[#F8F5EF]'}`}>{cat.label}</button>
+                <button key={cat.id} onClick={() => setSelectedCategory(cat.id)} className={`px-2 sm:px-5 py-2.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-normal sm:whitespace-nowrap ${selectedCategory === cat.id ? 'bg-[#8B4D27] text-white shadow-sm' : 'text-[#63391F]/80 hover:text-[#63391F] hover:bg-[#F8F5EF]'}`}>{cat.label}</button>
               ))}
             </div>
           </div>
-          <div ref={carouselRef} role="region" aria-label="Scrollable product collection" tabIndex={0} className="relative flex items-stretch gap-5 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 overflow-x-auto overflow-y-hidden py-7 -my-7 md:py-14 md:-my-14 overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div ref={carouselRef} role="region" aria-label="Scrollable product collection" tabIndex={0} className="relative flex items-stretch gap-5 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 overflow-x-auto overflow-y-hidden snap-x snap-mandatory md:snap-none py-7 -my-7 md:py-14 md:-my-14 overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {slides.map((product, slideIndex) => {
               const originalIndex = products.findIndex(p => p.id === product.id);
               const isAdded = addedProductId === product.id;
               const isEdge = filteredProducts.length > 1 && (slideIndex === 0 || slideIndex === slides.length - 1);
               return (
-                <div key={product.id + '-' + slideIndex} className={`group relative bg-white rounded-[28px] border border-[#D8B18A]/35 p-5 md:p-6 flex-col justify-between shadow-[0_10px_30px_rgba(99,57,31,0.06)] shrink-0 w-full md:w-[calc((100%_-_2.5rem)/3)] will-change-transform ${isEdge ? 'hidden md:flex motion-reduce:hidden' : 'flex'}`}>
+                <div key={product.id + '-' + slideIndex} className={`group relative bg-white rounded-[28px] border border-[#D8B18A]/35 p-4 sm:p-5 md:p-6 flex-col justify-between shadow-[0_10px_30px_rgba(99,57,31,0.06)] shrink-0 w-full snap-center md:snap-align-none md:w-[calc((100%_-_2.5rem)/3)] will-change-transform ${isEdge ? 'hidden md:flex motion-reduce:hidden' : 'flex'}`}>
                   <div>
                     <div onClick={() => onSelectProduct(originalIndex)} className="relative aspect-square md:aspect-auto md:h-[clamp(180px,30vh,360px)] w-full rounded-2xl overflow-hidden bg-[#F8F5EF] cursor-pointer border border-[#D8B18A]/25 mb-5">
                       <img src={product.image} alt={product.alt} referrerPolicy="no-referrer" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 select-none" />
@@ -184,7 +184,7 @@ export const ProductsSection: React.FC<ProductsSectionProps> = ({ products, onSe
           </div>
         </div>
       </div>
-      <div className="mt-16 w-full rounded-3xl bg-gradient-to-r from-[#63391F] to-[#8B4D27] p-8 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="mt-16 w-full rounded-3xl bg-gradient-to-r from-[#63391F] to-[#8B4D27] p-5 sm:p-10 text-white shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 text-center md:text-left">
           <div className="flex items-center justify-center md:justify-start gap-2 text-[#D8B18A] text-xs font-semibold uppercase tracking-wider"><ShieldCheck className="w-4 h-4" /><RevealSpan variant="slide-x">The Nutripot Farm Guarantee</RevealSpan></div>
           <h3 className="font-serif text-2xl sm:text-3xl font-bold">Dispatched Within 24 Hours of Harvest</h3>

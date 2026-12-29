@@ -180,10 +180,10 @@ export const OrderNowDrawer: React.FC<OrderNowDrawerProps> = ({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 26, stiffness: 220 }}
-            className="relative w-full max-w-xl sm:max-w-2xl bg-[#FAF7F2] h-full shadow-2xl flex flex-col z-10 border-l border-[#8B4D27]/30 text-[#63391F]"
+            className="relative w-full max-w-xl sm:max-w-2xl bg-[#FAF7F2] h-dvh sm:h-full shadow-2xl flex flex-col z-10 border-l border-[#8B4D27]/30 text-[#63391F]"
           >
             {/* 1. PREMIUM DARK HEADER (Matches Reference Screenshot) */}
-            <div className="w-full bg-[#1F140E] text-white border-b border-[#8B4D27]/40 shadow-md p-4 sm:p-5 flex items-center justify-between shrink-0">
+            <div className="w-full bg-[#1F140E] text-white border-b border-[#8B4D27]/40 shadow-md p-3 sm:p-5 flex items-center justify-between gap-2 shrink-0">
               <div className="flex items-center gap-3">
                 <img src="/assets/nutripot-brand-mark.png" alt="SS NUTRIPOT" className="w-10 h-10 rounded-lg object-contain shrink-0" />
                 <div>
@@ -200,14 +200,14 @@ export const OrderNowDrawer: React.FC<OrderNowDrawerProps> = ({
               <button
                 onClick={onClose}
                 aria-label="Close Order Now"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-[#F8F5EF] flex items-center justify-center transition-colors cursor-pointer border border-white/15"
+                className="shrink-0 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-[#F8F5EF] flex items-center justify-center transition-colors cursor-pointer border border-white/15"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {/* Scrollable Content Body */}
-            <div className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain p-4 sm:p-6 space-y-5">
+            <div className="flex-1 min-h-0 overflow-y-auto overscroll-y-contain p-3 sm:p-6 space-y-5">
               {/* WhatsApp Sent Feedback Notice Banner */}
               {showWhatsAppSentBanner && (
                 <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-950 shadow-sm flex items-start gap-3">
@@ -351,7 +351,7 @@ export const OrderNowDrawer: React.FC<OrderNowDrawerProps> = ({
                     return (
                       <div
                         key={product.id}
-                        className={`h-[78px] sm:h-[84px] shrink-0 flex items-center justify-between gap-3 p-2.5 sm:p-3 rounded-xl border transition-all duration-200 ${
+                        className={`min-h-[78px] sm:h-[84px] shrink-0 flex items-center justify-between gap-2 sm:gap-3 p-2 sm:p-3 rounded-xl border transition-all duration-200 ${
                           isSelected
                             ? 'bg-[#F8F5EF] border-[#8B4D27]/40 shadow-xs'
                             : 'bg-white border-[#D8B18A]/30 hover:border-[#D8B18A]/60'
@@ -611,7 +611,7 @@ export const OrderNowDrawer: React.FC<OrderNowDrawerProps> = ({
             </div>
 
             {/* 5. STICKY ACTION BAR AT BOTTOM (Matches Reference Screenshot) */}
-            <div className="p-3.5 sm:p-4 bg-white border-t border-[#D8B18A]/35 shadow-[0_-6px_20px_rgba(99,57,31,0.08)] shrink-0 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div className="p-3 sm:p-4 bg-white border-t border-[#D8B18A]/35 shadow-[0_-6px_20px_rgba(99,57,31,0.08)] shrink-0 flex flex-col sm:flex-row items-center justify-between gap-3">
               {/* Total Amount */}
               <div className="flex items-baseline justify-between sm:justify-start w-full sm:w-auto gap-2">
                 <span className="text-[11px] uppercase tracking-wider font-bold text-[#63391F]/70">

@@ -28,7 +28,7 @@ export const ExploreModal: React.FC<ExploreModalProps> = ({
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
@@ -44,10 +44,10 @@ export const ExploreModal: React.FC<ExploreModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 15 }}
             transition={{ type: 'spring', damping: 25, stiffness: 220 }}
-            className="relative w-full max-w-2xl bg-white rounded-[28px] shadow-2xl border border-[#D8B18A]/40 overflow-hidden z-10 max-h-[90vh] flex flex-col"
+            className="relative w-full max-w-2xl bg-white rounded-[28px] shadow-2xl border border-[#D8B18A]/40 overflow-hidden z-10 max-h-[calc(100dvh-1rem)] sm:max-h-[90vh] flex flex-col"
           >
             {/* Header with image preview */}
-            <div className="relative h-48 sm:h-56 overflow-hidden bg-[#F8F5EF] shrink-0">
+            <div className="relative h-36 sm:h-56 overflow-hidden bg-[#F8F5EF] shrink-0">
               <img
                 src={product.image}
                 alt={product.alt}
@@ -77,7 +77,7 @@ export const ExploreModal: React.FC<ExploreModalProps> = ({
             </div>
 
             {/* Scrollable details */}
-            <div className="p-6 overflow-y-auto space-y-6 flex-1">
+            <div className="p-4 sm:p-6 overflow-y-auto space-y-4 sm:space-y-6 flex-1 min-h-0">
               {/* Description */}
               <p className="text-sm leading-relaxed text-[#63391F]">
                 {product.description}
@@ -165,7 +165,7 @@ export const ExploreModal: React.FC<ExploreModalProps> = ({
             </div>
 
             {/* Bottom Actions */}
-            <div className="p-5 border-t border-[#D8B18A]/25 bg-[#F8F5EF]/50 flex items-center justify-between shrink-0">
+            <div className="p-3 sm:p-5 border-t border-[#D8B18A]/25 bg-[#F8F5EF]/50 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 shrink-0">
               <div>
                 <span className="text-xs text-[#63391F]/70 block">Direct Price</span>
                 <span className="font-serif text-2xl font-bold text-[#8B4D27]">
@@ -179,7 +179,7 @@ export const ExploreModal: React.FC<ExploreModalProps> = ({
                   onShopNow(product);
                   onClose();
                 }}
-                className="px-6 py-3 rounded-full bg-[#8B4D27] hover:bg-[#63391F] text-white text-sm font-semibold tracking-wide flex items-center gap-2 shadow-md shadow-[#8B4D27]/25 transition-all cursor-pointer"
+                className="px-4 sm:px-6 py-3 rounded-full bg-[#8B4D27] hover:bg-[#63391F] text-white text-sm font-semibold tracking-wide flex items-center gap-2 shadow-md shadow-[#8B4D27]/25 transition-all cursor-pointer"
               >
                 <ShoppingBag className="w-4 h-4" />
                 <span>Add to Basket</span>

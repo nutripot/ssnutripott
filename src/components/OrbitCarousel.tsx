@@ -61,9 +61,9 @@ export const OrbitCarousel: React.FC<OrbitCarouselProps> = ({
   };
 
   return (
-    <div className="relative w-full h-[480px] sm:h-[540px] lg:h-[620px] flex items-center justify-center overflow-visible select-none">
+    <div className="relative w-full h-[clamp(270px,90vw,380px)] sm:h-[540px] lg:h-[620px] flex items-center justify-center overflow-visible select-none">
       {/* Outer Soft Cream Circular Background behind the main food image */}
-      <div className="absolute w-[340px] sm:w-[420px] lg:w-[480px] h-[340px] sm:h-[420px] lg:h-[480px] -translate-x-6 sm:-translate-x-10 pointer-events-none">
+      <div className="absolute w-[min(75vw,340px)] sm:w-[420px] lg:w-[480px] h-[min(75vw,340px)] sm:h-[420px] lg:h-[480px] -translate-x-4 sm:-translate-x-10 pointer-events-none">
         <motion.div
           key={`backdrop-${activeKey}`}
           initial={{ opacity: 0.65, scale: 0.94 }}
@@ -192,7 +192,7 @@ export const OrbitCarousel: React.FC<OrbitCarouselProps> = ({
       </svg>
 
       {/* MAIN DISPLAY POSITION: One Large Active Food Product Image */}
-      <div className="relative z-10 w-[270px] sm:w-[340px] md:w-[380px] lg:w-[420px] aspect-square flex items-center justify-center -translate-x-6 sm:-translate-x-10">
+      <div className="relative z-10 w-[min(66vw,270px)] sm:w-[340px] md:w-[380px] lg:w-[420px] aspect-square flex items-center justify-center -translate-x-4 sm:-translate-x-10">
         <AnimatePresence initial={false}>
           <motion.div
             key={activeKey}
@@ -223,7 +223,7 @@ export const OrbitCarousel: React.FC<OrbitCarouselProps> = ({
             {/* Quality Seal Badge floating gently */}
             <motion.div
               variants={badgeVariants}
-              className="absolute -bottom-2 -left-2 bg-white/95 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#D8B18A]/40 shadow-lg shadow-[#63391F]/10 flex items-center gap-1.5 text-xs font-semibold text-[#63391F] pointer-events-none"
+              className="absolute -bottom-2 -left-1 sm:-left-2 bg-white/95 backdrop-blur-md px-2.5 sm:px-3.5 py-1.5 rounded-full border border-[#D8B18A]/40 shadow-lg shadow-[#63391F]/10 flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold text-[#63391F] pointer-events-none"
             >
               <Sparkles className="w-3.5 h-3.5 text-[#B47A4D]" />
               <span>100% Farm Natural</span>
@@ -265,7 +265,7 @@ export const OrbitCarousel: React.FC<OrbitCarouselProps> = ({
             >
               {/* Circular Thumbnail Container */}
               <div
-                className={`relative w-14 h-14 sm:w-16 sm:h-16 lg:w-20 lg:h-20 rounded-full p-1 transition-all duration-300 shadow-md ${
+                className={`relative w-10 h-10 min-[400px]:w-12 min-[400px]:h-12 sm:w-16 sm:h-16 lg:w-20 lg:h-20 rounded-full p-1 transition-all duration-300 shadow-md ${
                   isActive
                     ? 'ring-3 ring-[#8B4D27] ring-offset-2 ring-offset-[#F8F5EF] shadow-xl shadow-[#8B4D27]/30 bg-white'
                     : 'bg-white/90 hover:bg-white border-2 border-[#D8B18A]/60 hover:border-[#8B4D27] opacity-85 hover:opacity-100 hover:shadow-lg'
@@ -297,7 +297,7 @@ export const OrbitCarousel: React.FC<OrbitCarouselProps> = ({
 
               {/* Tooltip on hover / active label */}
               <div
-                className={`hidden sm:block absolute left-full ml-3 top-1/2 -translate-y-1/2 whitespace-nowrap px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all duration-200 pointer-events-none ${
+                className={`hidden lg:block absolute left-full ml-3 top-1/2 -translate-y-1/2 whitespace-nowrap px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all duration-200 pointer-events-none ${
                   isActive
                     ? 'bg-[#63391F] text-[#F8F5EF] shadow-md opacity-100 translate-x-0'
                     : 'bg-white/90 text-[#8B4D27] border border-[#D8B18A]/40 opacity-0 group-hover:opacity-100 -translate-x-1'

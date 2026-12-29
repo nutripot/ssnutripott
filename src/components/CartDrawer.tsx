@@ -50,10 +50,10 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 220 }}
-            className="relative w-full max-w-md bg-white h-full shadow-2xl flex flex-col z-10 border-l border-[#D8B18A]/30"
+            className="relative w-full max-w-md bg-white h-dvh sm:h-full shadow-2xl flex flex-col z-10 border-l border-[#D8B18A]/30"
           >
             {/* Header */}
-            <div className="p-6 border-b border-[#D8B18A]/20 flex items-center justify-between bg-[#F8F5EF]/60">
+            <div className="p-4 sm:p-6 border-b border-[#D8B18A]/20 flex items-center justify-between bg-[#F8F5EF]/60">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-full bg-[#8B4D27] flex items-center justify-center text-white">
                   <ShoppingBag className="w-4 h-4" />
@@ -77,7 +77,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             </div>
 
             {/* Content Body: Selected products */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-4">
+            <div className="flex-1 min-h-0 overflow-y-auto p-3 sm:p-6 space-y-4">
               {items.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center p-4">
                   <div className="w-16 h-16 rounded-full bg-[#F8F5EF] text-[#B47A4D] flex items-center justify-center mb-3">
@@ -98,7 +98,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                   return (
                     <div
                       key={item.product.id}
-                      className="flex gap-4 p-3.5 rounded-2xl bg-[#F8F5EF]/60 border border-[#D8B18A]/25 items-center hover:bg-[#F8F5EF] transition-colors"
+                      className="flex gap-2 sm:gap-4 p-2.5 sm:p-3.5 rounded-2xl bg-[#F8F5EF]/60 border border-[#D8B18A]/25 items-center hover:bg-[#F8F5EF] transition-colors"
                     >
                       <img
                         src={item.product.image}
@@ -167,7 +167,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
             {/* Footer Summary with ORDER NOW button */}
             {items.length > 0 && (
-              <div className="p-6 border-t border-[#D8B18A]/25 bg-[#F8F5EF]/60 space-y-3">
+              <div className="p-4 sm:p-6 border-t border-[#D8B18A]/25 bg-[#F8F5EF]/60 space-y-3">
                 <div className="flex justify-between text-xs text-[#63391F]">
                   <span>Total Items</span>
                   <span className="font-bold tabular-nums">

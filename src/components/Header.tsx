@@ -62,23 +62,23 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="w-full border-b border-[#D8B18A]/20 bg-white/80 backdrop-blur-md relative z-30 transition-colors">
-      <div className="w-full flex flex-wrap lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+      <div className="w-full flex flex-wrap lg:grid lg:grid-cols-[1fr_auto_1fr] items-center justify-between gap-2 sm:gap-3 px-2.5 sm:px-6 lg:px-8 py-2.5 sm:py-5">
       {/* Brand Logo - Top Left */}
       <button
         onClick={() => onSelectTab('home')}
-        className="flex items-center gap-3 text-left group focus-visible:outline-none cursor-pointer lg:justify-self-start"
+        className="flex min-w-0 shrink-0 items-center gap-1.5 sm:gap-3 text-left group focus-visible:outline-none cursor-pointer lg:justify-self-start"
       >
-        <img src="/assets/nutripot-brand-mark-hd.svg" alt="" className="w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl object-contain" />
+        <img src="/assets/nutripot-brand-mark-hd.svg" alt="" className="w-8 h-8 min-[400px]:w-10 min-[400px]:h-10 sm:w-12 sm:h-12 shrink-0 rounded-xl object-contain" />
         <div className="flex flex-col">
-          <img src="/assets/nutripot-wordmark.png" alt="SS NUTRIPOT" className="w-[142px] sm:w-[160px] h-auto object-contain [filter:url(/assets/nutripot-logo-filter.svg#remove-cream)]" />
-          <span className="text-[10px] uppercase font-sans tracking-[0.25em] text-[#B47A4D] font-semibold transition-colors duration-300 group-hover:text-[#8B4D27]">
+          <img src="/assets/nutripot-wordmark.png" alt="SS NUTRIPOT" className="w-[102px] min-[400px]:w-[124px] sm:w-[160px] h-auto object-contain [filter:url(/assets/nutripot-logo-filter.svg#remove-cream)]" />
+          <span className="text-[7px] min-[400px]:text-[8px] sm:text-[10px] uppercase font-sans tracking-[0.14em] sm:tracking-[0.25em] whitespace-nowrap text-[#B47A4D] font-semibold transition-colors duration-300 group-hover:text-[#8B4D27]">
             Pure & Wholesome
           </span>
         </div>
       </button>
 
       {/* Navigation Menu - Center */}
-      <nav className="flex order-last lg:order-none w-full lg:w-auto justify-center items-center gap-4 sm:gap-7 text-sm font-medium relative">
+      <nav className="flex order-last lg:order-none w-full lg:w-auto justify-between sm:justify-center items-center gap-1 sm:gap-7 text-sm font-medium relative">
         {navItems.map((item) => {
           const isActive = activeTab === item.id;
           return (
@@ -88,7 +88,7 @@ export const Header: React.FC<HeaderProps> = ({
                 buttonRefs.current[item.id] = el;
               }}
               onClick={() => onSelectTab(item.id)}
-              className={`relative py-1 px-1 sm:px-2 lg:px-3 transition-colors whitespace-nowrap cursor-pointer text-sm font-medium ${
+              className={`relative flex-1 sm:flex-none py-2 sm:py-1 px-1 sm:px-2 lg:px-3 transition-colors whitespace-nowrap cursor-pointer text-[12px] sm:text-sm font-medium ${
                 isActive
                   ? 'text-[#63391F] font-semibold'
                   : 'text-[#8B4D27]/75 hover:text-[#63391F]'
@@ -114,12 +114,12 @@ export const Header: React.FC<HeaderProps> = ({
       </nav>
 
       {/* Action Icons & Order Now Button - Top Right */}
-      <div className="flex shrink-0 ml-auto lg:ml-0 lg:justify-self-end items-center gap-2.5 sm:gap-4 lg:gap-5 xl:gap-6 lg:translate-x-3">
+      <div className="flex shrink-0 ml-auto lg:ml-0 lg:justify-self-end items-center gap-1.5 min-[400px]:gap-2.5 sm:gap-4 lg:gap-5 xl:gap-6 lg:translate-x-3">
         {/* Search Icon */}
         <button
           onClick={onOpenSearch}
           aria-label="Search products and nutrients"
-          className="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-[#63391F] hover:bg-[#F8F5EF] hover:text-[#8B4D27] transition-colors cursor-pointer border border-[#D8B18A]/30"
+          className="w-8 h-8 min-[400px]:w-9 min-[400px]:h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-[#63391F] hover:bg-[#F8F5EF] hover:text-[#8B4D27] transition-colors cursor-pointer border border-[#D8B18A]/30"
         >
           <Search className="w-4 h-4" />
         </button>
@@ -128,7 +128,7 @@ export const Header: React.FC<HeaderProps> = ({
         <button
           onClick={onOpenCart}
           aria-label="Shopping bag"
-          className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-[#F8F5EF] text-[#63391F] hover:bg-[#8B4D27] hover:text-white transition-all duration-200 cursor-pointer border border-[#D8B18A]/40 shadow-sm"
+          className="relative w-8 h-8 min-[400px]:w-9 min-[400px]:h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center bg-[#F8F5EF] text-[#63391F] hover:bg-[#8B4D27] hover:text-white transition-all duration-200 cursor-pointer border border-[#D8B18A]/40 shadow-sm"
         >
           <ShoppingBag className="w-4 h-4" />
           {cartCount > 0 && (
@@ -141,7 +141,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Prominent Order Now Button - Far Right Corner */}
         <button
           onClick={onOpenOrderNow}
-          className="group px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#8B4D27] hover:bg-[#63391F] text-white text-xs sm:text-sm font-semibold tracking-wide flex items-center gap-1.5 shadow-md shadow-[#8B4D27]/25 hover:shadow-lg transition-all duration-200 cursor-pointer whitespace-nowrap active:scale-95"
+          className="group px-2.5 min-[400px]:px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full bg-[#8B4D27] hover:bg-[#63391F] text-white text-[10px] min-[400px]:text-xs sm:text-sm font-semibold tracking-wide flex items-center gap-1.5 shadow-md shadow-[#8B4D27]/25 hover:shadow-lg transition-all duration-200 cursor-pointer whitespace-nowrap active:scale-95"
         >
           <span className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]">Order Now</span>
         </button>

@@ -4,7 +4,7 @@ import { RevealSpan, WordReveal } from './AnimatedSpan';
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="about" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-[#D8B18A]/25 bg-white">
+    <section id="about" className="scroll-mt-24 sm:scroll-mt-0 py-16 sm:py-24 px-4 sm:px-6 lg:px-8 border-t border-[#D8B18A]/25 bg-white">
       <div className="w-full min-w-0">
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-16">
@@ -92,7 +92,7 @@ export const AboutSection: React.FC = () => {
         </div>
 
         {/* Impact Numbers Grid */}
-        <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-6 p-8 rounded-3xl bg-[#F8F5EF] border border-[#D8B18A]/35 text-center">
+        <div className="mt-10 sm:mt-16 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 p-4 sm:p-8 rounded-3xl bg-[#F8F5EF] border border-[#D8B18A]/35 text-center">
           <div>
             <RevealSpan variant="scale" delay={0.04} className="font-serif text-3xl sm:text-4xl font-bold text-[#8B4D27] tabular-nums block span-hover hover:text-[#63391F]">
               100%
